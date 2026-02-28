@@ -1,0 +1,85 @@
+.notifications-page {
+    padding: var(--spacing-xl);
+}
+
+.close-page-btn {
+    color: var(--color-text-muted);
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    transition: all 0.2s;
+}
+
+.close-page-btn:hover {
+    color: var(--color-text-main);
+    background-color: var(--color-bg-hover);
+    border-color: var(--color-text-muted);
+}
+
+.mark-read-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.mark-read-btn:hover {
+    opacity: 0.8;
+}
+
+.notification-item {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    gap: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item:hover {
+    background-color: var(--color-bg-hover);
+}
+
+.notification-item.unread {
+    background-color: rgba(56, 189, 248, 0.05);
+}
+
+.notification-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: transparent;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+.notification-item.unread .notification-dot {
+    background-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+
+.notification-content p {
+    font-size: 15px;
+    color: var(--color-text-main);
+    margin: 0 0 6px 0;
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.notification-item:not(.unread) .notification-content p {
+    font-weight: 400;
+}
+
+.notification-time {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}

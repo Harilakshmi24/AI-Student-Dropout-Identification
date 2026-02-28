@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Colors - Premium SaaS Palette */
+  --color-primary: #7C3AED;
+  /* Shaded Purple / Violet */
+  --color-primary-hover: #5B21B6;
+  --color-primary-gradient: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  --color-primary-gradient-hover: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-danger-light: #FEE2E2;
+  --color-warning-light: #FEF3C7;
+  --color-success-light: #D1FAE5;
+
+  --color-bg-app: #FAFAFA;
+  /* Cleaner off-white */
+  --color-bg-card: #FFFFFF;
+  --color-bg-sidebar: #FFFFFF;
+  --color-bg-hover: #F4F4F5;
+
+  --color-text-main: #18181B;
+  /* Zinc 900 for deeper contrast */
+  --color-text-muted: #71717A;
+  /* Zinc 500 */
+
+  --color-border: #E4E4E7;
+  /* Zinc 200 */
+
+  /* Typography */
+  --font-family: 'Inter', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Premium Soft Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.08);
+
+  /* Modern Radius */
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+}
+
+[data-theme="dark"] {
+  --color-bg-app: #09090B;
+  /* Deep Zinc */
+  --color-bg-card: #18181B;
+  --color-bg-sidebar: #18181B;
+  --color-bg-hover: #27272A;
+
+  --color-text-main: #FAFAFA;
+  --color-text-muted: #A1A1AA;
+
+  --color-border: #27272A;
+
+  /* Slightly adjusted chart/accent colors for dark mode contrast */
+  --color-danger-light: rgba(239, 68, 68, 0.2);
+  --color-warning-light: rgba(245, 158, 11, 0.2);
+  --color-success-light: rgba(16, 185, 129, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg-app);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-family);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input,
+select {
+  font-family: var(--font-family);
+}
+
+/* Common Utility Classes */
+.card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  padding: var(--spacing-lg);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  color: var(--color-text-main);
+}

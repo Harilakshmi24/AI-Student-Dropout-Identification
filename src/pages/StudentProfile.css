@@ -1,0 +1,229 @@
+.student-profile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.profile-header {
+    margin-bottom: var(--spacing-xs);
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-text-muted);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.back-btn:hover {
+    color: var(--color-text-main);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.profile-avatar {
+    width: 96px;
+    height: 96px;
+    background-color: var(--color-bg-hover);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.profile-name {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.profile-id {
+    font-size: 14px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.risk-score-container {
+    width: 100%;
+    background-color: var(--color-bg-app);
+    border-color: transparent;
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.risk-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.risk-value-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+.risk-value {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.risk-value.high {
+    color: var(--color-danger);
+}
+
+.risk-value.medium {
+    color: var(--color-warning);
+}
+
+.risk-value.low {
+    color: var(--color-success);
+}
+
+.contact-info {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: left;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--spacing-lg);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    color: var(--color-text-main);
+    font-size: 14px;
+}
+
+.ai-recommendations {
+    background-color: var(--color-bg-hover);
+    border-left: 4px solid var(--color-primary);
+}
+
+.section-title {
+    font-size: 16px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.insight-text {
+    font-size: 14px;
+    color: var(--color-text-main);
+    line-height: 1.6;
+}
+
+.profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.chart-wrapper {
+    margin-top: var(--spacing-md);
+}
+
+.intervention-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.intervention-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.intervention-item:hover {
+    background-color: var(--color-bg-app);
+}
+
+.check-icon {
+    margin-top: 2px;
+}
+
+.text-success {
+    color: var(--color-success);
+}
+
+.intervention-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.intervention-text {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.intervention-text.completed {
+    text-decoration: line-through;
+    color: var(--color-text-muted);
+}
+
+.status-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+}
+
+.status-badge.pending {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+}
+
+.status-badge.in-progress {
+    background: var(--color-warning-light);
+    color: var(--color-warning);
+}
+
+.status-badge.completed {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+@media (max-width: 1024px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+}
