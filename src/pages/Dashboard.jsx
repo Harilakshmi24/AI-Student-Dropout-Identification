@@ -1,12 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, AlertTriangle, UserCheck, Bell, CheckCircle2 } from 'lucide-react';
+import { Users, AlertTriangle, UserCheck, Bell, CheckCircle2, Loader2 } from 'lucide-react';
 import { kpiData, studentsData } from '../data/mockData';
 import './Dashboard.css';
 
 export default function Dashboard() {
     const navigate = useNavigate();
     const [alertToast, setAlertToast] = useState(null);
+    const [isAnalyzing, setIsAnalyzing] = useState(true);
+
+    useEffect(() => {
+        // Simulating AI data processing delay
+        const timer = setTimeout(() => setIsAnalyzing(false), 1500);
+        return () => clearTimeout(timer);
+    }, []);
 
     // Only show top 5 high-risk or most critical students on the dashboard
     const criticalStudents = studentsData
@@ -17,6 +24,19 @@ export default function Dashboard() {
         setAlertToast(`Alert sent to admin regarding ${studentName}.`);
         setTimeout(() => setAlertToast(null), 3000);
     };
+
+    if (isAnalyzing) {
+        return (
+            <div className="dashboard-loading" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: 'var(--color-primary)' }}>
+                <Loader2 size={48} className="spin" style={{ animation: 'spin 2s linear infinite' }} />
+                <h2 style={{ marginTop: 'var(--spacing-md)', fontSize: '1.5rem', color: 'var(--color-text-main)' }}>AI is analyzing student data...</h2>
+                <p className="text-muted" style={{ marginTop: 'var(--spacing-sm)' }}>Processing risk factors and updating predictive models.</p>
+                <style>{`
+                    @keyframes spin { 100% { transform: rotate(360deg); } }
+                `}</style>
+            </div>
+        );
+    }
 
     return (
         <div className="dashboard relative">

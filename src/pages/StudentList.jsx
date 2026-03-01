@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, AlertTriangle, UserCheck, Bell, CheckCircle2, Search, Filter } from 'lucide-react';
+import { Users, AlertTriangle, UserCheck, Bell, CheckCircle2, Search, Filter, Loader2 } from 'lucide-react';
 import { studentsData } from '../data/mockData';
 import './Dashboard.css'; // Reusing Dashboard table styles for consistency
 
@@ -9,6 +9,12 @@ export default function StudentList() {
     const [searchTerm, setSearchTerm] = useState('');
     const [riskFilter, setRiskFilter] = useState('All');
     const [alertToast, setAlertToast] = useState(null);
+    const [isAnalyzing, setIsAnalyzing] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setIsAnalyzing(false), 1200);
+        return () => clearTimeout(timer);
+    }, []);
 
     const filteredStudents = studentsData.filter(student => {
         const matchesSearch = student.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -21,6 +27,19 @@ export default function StudentList() {
         setAlertToast(`Alert sent to admin regarding ${studentName}.`);
         setTimeout(() => setAlertToast(null), 3000);
     };
+
+    if (isAnalyzing) {
+        return (
+            <div className="list-loading" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', color: 'var(--color-primary)' }}>
+                <Loader2 size={48} className="spin" style={{ animation: 'spin 2s linear infinite' }} />
+                <h2 style={{ marginTop: 'var(--spacing-md)', fontSize: '1.5rem', color: 'var(--color-text-main)' }}>Compiling Directory...</h2>
+                <p className="text-muted" style={{ marginTop: 'var(--spacing-sm)' }}>Fetching latest student records and AI predictions.</p>
+                <style>{`
+                    @keyframes spin { 100% { transform: rotate(360deg); } }
+                `}</style>
+            </div>
+        );
+    }
 
     return (
         <div className="student-list-page relative" style={{ padding: 'var(--spacing-xl)' }}>

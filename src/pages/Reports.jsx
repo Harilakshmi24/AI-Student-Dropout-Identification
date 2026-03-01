@@ -90,6 +90,25 @@ export default function Reports() {
         setTimeout(() => setToast(null), 3000);
     };
 
+    const handleDownload = (report) => {
+        showToast(`Preparing download for ${report.name}...`);
+        setTimeout(() => {
+            let content = `REPORT: ${report.name}\nDATE: ${report.displayDate}\nCATEGORY: ${report.category}\n\n`;
+            if (report.summary) content += `SUMMARY:\n${report.summary}\n\n`;
+            if (report.content) content += `DETAILS:\n${report.content.join('\n')}\n`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${report.name.replace(/\s+/g, '_').toLowerCase()}.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }, 600);
+    };
+
     return (
         <div className="reports-page relative">
             {toast && (
@@ -161,7 +180,7 @@ export default function Reports() {
                                             <button className="icon-btn" onClick={() => setSelectedReport(report)} style={{ border: '1px solid var(--color-border)', padding: '6px', borderRadius: 'var(--radius-md)' }} title="View">
                                                 <Eye size={16} />
                                             </button>
-                                            <button className="download-btn" onClick={() => showToast(`Downloading ${report.name}...`)}>
+                                            <button className="download-btn" onClick={() => handleDownload(report)}>
                                                 <Download size={16} /> Download
                                             </button>
                                         </div>
@@ -215,7 +234,7 @@ export default function Reports() {
                             <button onClick={() => setSelectedReport(null)} style={{ padding: '8px 16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', backgroundColor: 'transparent', cursor: 'pointer', color: 'var(--color-text-main)' }}>
                                 Close
                             </button>
-                            <button className="primary-btn" onClick={() => { showToast(`Downloading ${selectedReport.name}...`); setSelectedReport(null); }}>
+                            <button className="primary-btn" onClick={() => { handleDownload(selectedReport); setSelectedReport(null); }}>
                                 <Download size={16} /> Download {selectedReport.type}
                             </button>
                         </div>
